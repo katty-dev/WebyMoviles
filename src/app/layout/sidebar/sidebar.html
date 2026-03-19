@@ -9,11 +9,15 @@
 
     <nav class="nav nav-pills flex-column gap-2" aria-label="Navegacion principal">
       @for (item of menu; track item.route) {
-      <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-        class="nav-link d-flex align-items-center px-3 py-2">
-        <i class="bi {{ item.icon }} nav-icon"></i>
-        <span class="nav-text">{{ item.label }}</span>
-      </a>
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link d-flex align-items-center px-3 py-2"
+        >
+          <i class="bi {{ item.icon }} nav-icon"></i>
+          <span class="nav-text">{{ item.label }}</span>
+        </a>
       }
     </nav>
   </div>
