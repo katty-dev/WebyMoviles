@@ -1,43 +1,98 @@
 @if (caseItem(); as item) {
   <section class="case-detail">
-    <div class="panel">
-      <h2>{{ item.caseNumber }} - {{ item.title }}</h2>
-      <p>{{ item.description }}</p>
+    <div class="panel hero-panel">
+      <div class="hero-header">
+        <div>
+          <p class="section-subtitle">Detalle del caso</p>
+          <h2>{{ item.caseNumber }} - {{ item.title }}</h2>
+        </div>
+
+        <div class="hero-badges">
+          <span class="badge badge-status">Caso activo</span>
+          <span class="badge badge-priority">Seguimiento</span>
+        </div>
+      </div>
+
+      <p class="hero-description">{{ item.description }}</p>
     </div>
 
     <div class="detail-grid">
-      <div class="panel">
-        <h3>Información del cliente</h3>
-        <p><strong>Cliente:</strong> {{ client()?.fullName }}</p>
-        <p><strong>Email:</strong> {{ client()?.email }}</p>
-        <p><strong>Teléfono:</strong> {{ client()?.phone }}</p>
+      <div class="panel info-panel">
+        <div class="panel-title-wrap">
+          <i class="bi bi-person-vcard"></i>
+          <h3>Información del cliente</h3>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">Cliente</span>
+            <span class="info-value">{{ client()?.fullName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ client()?.email }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Teléfono</span>
+            <span class="info-value">{{ client()?.phone }}</span>
+          </div>
+        </div>
       </div>
 
-      <div class="panel">
-        <h3>Vehículo</h3>
-        <p><strong>Placa:</strong> {{ vehicle()?.plate }}</p>
-        <p><strong>Marca:</strong> {{ vehicle()?.brand }}</p>
-        <p><strong>Modelo:</strong> {{ vehicle()?.model }}</p>
+      <div class="panel info-panel">
+        <div class="panel-title-wrap">
+          <i class="bi bi-car-front"></i>
+          <h3>Vehículo</h3>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">Placa</span>
+            <span class="info-value">{{ vehicle()?.plate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Marca</span>
+            <span class="info-value">{{ vehicle()?.brand }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Modelo</span>
+            <span class="info-value">{{ vehicle()?.model }}</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="panel">
-      <h3>Asignación de caso</h3>
+    <div class="panel action-panel">
+      <div class="panel-title-wrap">
+        <i class="bi bi-person-check"></i>
+        <h3>Asignación de caso</h3>
+      </div>
 
-      <select [(ngModel)]="assignedUserId">
-        <option [ngValue]="null">Seleccione responsable</option>
-        @for (user of users(); track user.id) {
-          <option [ngValue]="user.id">{{ user.fullName }} - {{ user.role }}</option>
-        }
-      </select>
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Responsable</label>
+          <select [(ngModel)]="assignedUserId">
+            <option [ngValue]="null">Seleccione responsable</option>
+            @for (user of users(); track user.id) {
+              <option [ngValue]="user.id">{{ user.fullName }} - {{ user.role }}</option>
+            }
+          </select>
+        </div>
 
-      <button class="btn-primary" (click)="assignCase()">
-        Asignar caso
-      </button>
+        <div class="button-wrap">
+          <button class="btn-primary" (click)="assignCase()">
+            <i class="bi bi-check2-circle"></i>
+            Asignar caso
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="panel">
-      <h3>Historial de seguimiento</h3>
+    <div class="panel tracking-panel">
+      <div class="panel-title-wrap">
+        <i class="bi bi-journal-text"></i>
+        <h3>Historial de seguimiento</h3>
+      </div>
 
       <div class="tracking-form">
         <textarea
@@ -46,6 +101,7 @@
         ></textarea>
 
         <button class="btn-primary" (click)="addTracking()">
+          <i class="bi bi-plus-circle"></i>
           Agregar seguimiento
         </button>
       </div>
@@ -53,8 +109,11 @@
       <div class="tracking-list">
         @for (item of tracking(); track item.id) {
           <div class="tracking-item">
-            <p class="comment">{{ item.comment }}</p>
-            <small>{{ item.createdAt }}</small>
+            <div class="tracking-dot"></div>
+            <div class="tracking-content">
+              <p class="comment">{{ item.comment }}</p>
+              <small>{{ item.createdAt }}</small>
+            </div>
           </div>
         }
       </div>

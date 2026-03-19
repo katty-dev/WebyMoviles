@@ -1,20 +1,19 @@
-<aside class="sidebar card border-0 rounded-0 rounded-4 shadow-sm h-100">
+<aside class="sidebar sidebar-wrap card border-0 shadow-sm h-100">
   <div class="card-body d-flex flex-column p-3 p-lg-4">
-    <div class="brand mb-3 mb-lg-4 d-flex justify-content-between align-items-center gap-2">
+    <div class="brand mb-4 d-flex justify-content-between align-items-center gap-2">
       <div>
-        <h2 class="h5 fw-bold mb-0">Concesionario</h2>
+        <h2 class="brand-title mb-0">Concesionario</h2>
+        <small class="brand-subtitle">Panel de navegación</small>
       </div>
     </div>
 
     <nav class="nav nav-pills flex-column gap-2" aria-label="Navegacion principal">
       @for (item of menu; track item.route) {
-        <a
-          [routerLink]="item.route"
-          routerLinkActive="active"
-          class="nav-link px-3 py-2"
-        >
-          {{ item.label }}
-        </a>
+      <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link d-flex align-items-center px-3 py-2">
+        <i class="bi {{ item.icon }} nav-icon"></i>
+        <span class="nav-text">{{ item.label }}</span>
+      </a>
       }
     </nav>
   </div>

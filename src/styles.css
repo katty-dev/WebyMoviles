@@ -5,14 +5,18 @@
 	--app-border: #e3e8ef;
 }
 
-html,
-body {
-	height: 100%;
+body, html {
+  margin: 0;
+  padding: 0;
 }
 
-body {
-	margin: 0;
-	background: linear-gradient(140deg, var(--app-bg-start), var(--app-bg-end));
-	color: #1f2937;
-	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.main-layout {
+  display: flex;
+  height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 0; /* 🔥 elimina espacio */
+  margin: 0;
 }

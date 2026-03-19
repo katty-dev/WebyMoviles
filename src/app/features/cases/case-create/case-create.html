@@ -1,121 +1,99 @@
-<link
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-  rel="stylesheet"
-  integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-  crossorigin="anonymous"
-/>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-/>
+<div class="new-case-page">
+  <div class="container py-4">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
 
-<div class="container py-4">
-  <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+      <div class="card-header bg-header text-white py-3 px-4 d-flex align-items-center gap-2">
+        <i class="bi bi-file-earmark-plus-fill fs-4"></i>
+        <div>
+          <h5 class="mb-0 fw-bold">Nuevo Caso</h5>
+          <small class="opacity-75">Complete los datos del caso a registrar</small>
+        </div>
+      </div>
 
-    <!-- Header azul -->
-    <div class="card-header bg-header text-white py-3 px-4 d-flex align-items-center gap-2">
-      <i class="bi bi-file-earmark-plus-fill fs-4"></i>
-      <div>
-        <h5 class="mb-0 fw-bold">Nuevo Caso</h5>
-        <small class="opacity-75">Complete los datos del caso a registrar</small>
+      <div class="card-body p-4">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold text-primary-dark">
+              <i class="bi bi-tag-fill me-1 text-primary"></i> Tipo de caso
+            </label>
+            <select class="form-select select-blue" [(ngModel)]="kind">
+              @for (t of caseTypes; track t.id) {
+              <option [value]="t.code">{{ t.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold text-primary-dark">
+              <i class="bi bi-flag-fill me-1 text-primary"></i> Prioridad
+            </label>
+            <select class="form-select select-blue" [(ngModel)]="priorityId">
+              @for (p of priorities; track p.id) {
+              <option [value]="p.id">{{ p.name }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold text-primary-dark">
+              <i class="bi bi-question-circle-fill me-1 text-primary"></i> Motivo
+            </label>
+            <select class="form-select select-blue" [(ngModel)]="reasonId">
+              @for (r of reasons; track r.id) {
+              <option [value]="r.id">{{ r.name }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-primary-dark">
+            <i class="bi bi-pencil-fill me-1 text-primary"></i> Título del caso
+          </label>
+          <input
+            type="text"
+            class="form-control input-blue"
+            [class.is-invalid]="submitted && !title.trim()"
+            placeholder="Ej. Demora en entrega del vehículo..."
+            [(ngModel)]="title"
+          />
+          @if (submitted && !title.trim()) {
+          <div class="invalid-feedback">El título es obligatorio.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold text-primary-dark">
+            <i class="bi bi-card-text me-1 text-primary"></i> Descripción
+          </label>
+          <textarea
+            class="form-control input-blue"
+            [class.is-invalid]="submitted && !description.trim()"
+            rows="4"
+            placeholder="Describa detalladamente el caso..."
+            [(ngModel)]="description"
+          ></textarea>
+          @if (submitted && !description.trim()) {
+          <div class="invalid-feedback">La descripción es obligatoria.</div>
+          }
+        </div>
+
+        <hr class="border-primary opacity-25" />
+
+        <div class="d-flex justify-content-between gap-2 pt-1 actions-wrap">
+          <button type="button" class="btn btn-cancel px-4" (click)="cancel()">
+            <i class="bi bi-x-lg me-1"></i> Cancelar
+          </button>
+
+          <button type="button" class="btn btn-save px-5 fw-semibold" (click)="save()">
+            <i class="bi bi-check2-circle me-1"></i> Guardar
+          </button>
+        </div>
+
       </div>
     </div>
-
-    <div class="card-body p-4">
-
-      <!-- Fila 1: Tipo y Prioridad -->
-      <div class="row g-3 mb-3">
-        <div class="col-md-6">
-          <label class="form-label fw-semibold text-primary-dark">
-            <i class="bi bi-tag-fill me-1 text-primary"></i> Tipo de caso
-          </label>
-          <select class="form-select select-blue" [(ngModel)]="kind">
-            @for (t of caseTypes; track t.id) {
-              <option [value]="t.code">{{ t.name }}</option>
-            }
-          </select>
-        </div>
-        <div class="col-md-6">
-          <label class="form-label fw-semibold text-primary-dark">
-            <i class="bi bi-flag-fill me-1 text-primary"></i> Prioridad
-          </label>
-          <select class="form-select select-blue" [(ngModel)]="priorityId">
-            @for (p of priorities; track p.id) {
-              <option [value]="p.id">{{ p.name }}</option>
-            }
-          </select>
-        </div>
-      </div>
-
-      <!-- Fila 2: Motivo -->
-      <div class="row g-3 mb-3">
-        <div class="col-md-6">
-          <label class="form-label fw-semibold text-primary-dark">
-            <i class="bi bi-question-circle-fill me-1 text-primary"></i> Motivo
-          </label>
-          <select class="form-select select-blue" [(ngModel)]="reasonId">
-            @for (r of reasons; track r.id) {
-              <option [value]="r.id">{{ r.name }}</option>
-            }
-          </select>
-        </div>
-      </div>
-
-      <!-- Título -->
-      <div class="mb-3">
-        <label class="form-label fw-semibold text-primary-dark">
-          <i class="bi bi-pencil-fill me-1 text-primary"></i> Título del caso
-        </label>
-        <input
-          type="text"
-          class="form-control input-blue"
-          [class.is-invalid]="submitted && !title.trim()"
-          placeholder="Ej. Demora en entrega del vehículo..."
-          [(ngModel)]="title"
-        />
-        @if (submitted && !title.trim()) {
-          <div class="invalid-feedback">El título es obligatorio.</div>
-        }
-      </div>
-
-      <!-- Descripción -->
-      <div class="mb-4">
-        <label class="form-label fw-semibold text-primary-dark">
-          <i class="bi bi-card-text me-1 text-primary"></i> Descripción
-        </label>
-        <textarea
-          class="form-control input-blue"
-          [class.is-invalid]="submitted && !description.trim()"
-          rows="4"
-          placeholder="Describa detalladamente el caso..."
-          [(ngModel)]="description"
-        ></textarea>
-        @if (submitted && !description.trim()) {
-          <div class="invalid-feedback">La descripción es obligatoria.</div>
-        }
-      </div>
-
-      <!-- Separador -->
-      <hr class="border-primary opacity-25" />
-
-      <!-- Botones -->
-      <div class="d-flex justify-content-between gap-2 pt-1">
-        <button
-          type="button"
-          class="btn btn-outline-secondary px-4"
-          (click)="cancel()"
-        >
-          <i class="bi bi-x-lg me-1"></i> Cancelar
-        </button>
-        <button
-          type="button"
-          class="btn btn-primary px-5 fw-semibold"
-          (click)="save()"
-        >
-          <i class="bi bi-check2-circle me-1"></i> Guardar
-        </button>
-      </div>
-
-    </div><!-- /card-body -->
-  </div><!-- /card -->
+  </div>
 </div>

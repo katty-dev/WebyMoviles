@@ -10,12 +10,19 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class Sidebar {
   menu = [
     {
+      label: 'Dashboard',
+      route: '/dashboard',
+      icon: 'bi-speedometer2'
+    },
+    {
       label: 'Quejas y Reclamos',
-      route: '/cases'
+      route: '/cases',
+      icon: 'bi-chat-left-text'
     },
     {
       label: 'Nuevo Caso',
-      route: '/cases/create'
+      route: '/cases/create',
+      icon: 'bi-plus-circle'
     }
   ];
 }
