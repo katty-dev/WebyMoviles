@@ -1,0 +1,54 @@
+.login-wrapper {
+  background: linear-gradient(135deg, #2e444e 0%, #66859e 100%);
+  min-height: 100vh;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  font-family: 'Times New Roman', Times, serif;
+
+}
+
+.brand-icon i {
+  font-size: 3rem;
+  color: #2c4a6d;
+  
+}
+
+.input-group-text {
+  border-right: none;
+  font-family: 'Times New Roman', Times, serif;
+
+}
+
+.form-control {
+  border-left: none;
+  font-family: 'Times New Roman', Times, serif;
+
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #ced4da;
+}
+
+.form-control:focus + .input-group-text,
+.input-group:focus-within .input-group-text {
+  border-color: #86b7fe;
+}
+
+.btn-primary {
+  background-color: #3058c5;
+  border-color: #080f66;
+  font-family: 'Times New Roman', Times, serif;
+
+}
+
+.btn-primary:hover {
+  background-color: #3058c5;
+  border-color: #080f66;
+  font-family: 'Times New Roman', Times, serif;
+
+}

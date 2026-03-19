@@ -1,0 +1,110 @@
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+  crossorigin="anonymous"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+/>
+
+<div class="login-wrapper d-flex justify-content-center align-items-center vh-100">
+  <div class="card login-card border-0 rounded-4 shadow-lg p-4 p-md-5">
+    <h4 class="fw-bold mb-1 text-center">Iniciar Sesión</h4>
+
+    <!-- Branding -->
+    <div class="text-center mb-4">
+      <div class="brand-icon mb-3">
+        <i class="bi bi-person-circle"></i>
+      </div>
+    </div>
+
+    <!-- Error -->
+    @if (error) {
+      <div class="alert alert-danger d-flex align-items-center gap-2 py-2 small" role="alert">
+        <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+        <span>{{ error }}</span>
+      </div>
+    }
+
+    <!-- Formulario -->
+    <form (ngSubmit)="login()" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label small fw-semibold">Usuario</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0 text-muted">
+            <i class="bi bi-person"></i>
+          </span>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            [(ngModel)]="username"
+            class="form-control bg-light border-start-0"
+            placeholder="Ingresa tu usuario"
+            autocomplete="username"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label small fw-semibold">Contraseña</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0 text-muted">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            class="form-control bg-light border-start-0"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check mb-0">
+          <input type="checkbox" class="form-check-input" id="rememberMe" />
+          <label for="rememberMe" class="form-check-label small">Recordar contraseña</label>
+        </div>
+        <button type="button" class="btn btn-link p-0 small text-decoration-none text-primary">
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">
+        Iniciar sesión
+      </button>
+    </form>
+
+    <!-- Divisor -->
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <hr class="flex-grow-1 m-0" />
+    </div>
+
+    <!-- Google -->
+    <button
+      class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2 mb-4"
+    >
+      <img src="/icon_google.png" style="width: 18px; height: 18px" alt="Google" />
+      <span class="small fw-semibold">Continuar con Google</span>
+    </button>
+
+    <!-- Registro -->
+    <p class="text-center text-muted small mb-0">
+      ¿No tienes cuenta?
+      <button
+        type="button"
+        class="btn btn-link p-0 text-primary fw-semibold text-decoration-none align-baseline"
+      >
+        Regístrate
+      </button>
+    </p>
+  </div>
+</div>

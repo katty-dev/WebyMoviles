@@ -1,0 +1,54 @@
+/* ── Paleta azul personalizada ── */
+:root {
+  --blue-50:  #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-300: #93c5fd;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-900: #1e3a5f;
+}
+
+/* Header de la tarjeta */
+.bg-header {
+  background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-500) 100%);
+}
+
+/* Labels */
+.text-primary-dark {
+  color: var(--blue-900);
+}
+
+/* Inputs y textareas */
+.input-blue:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+/* Selects */
+.select-blue:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+/* Botón guardar */
+.btn-save {
+  background-color: #2563eb !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important;
+  color: #2f73a0 !important;
+  border: none;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+  transition: opacity 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-save:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.3);
+}

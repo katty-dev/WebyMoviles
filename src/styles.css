@@ -1,0 +1,18 @@
+:root {
+	--app-bg-start: #f3f5f9;
+	--app-bg-end: #edf2f7;
+	--app-surface: #ffffff;
+	--app-border: #e3e8ef;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background: linear-gradient(140deg, var(--app-bg-start), var(--app-bg-end));
+	color: #1f2937;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
